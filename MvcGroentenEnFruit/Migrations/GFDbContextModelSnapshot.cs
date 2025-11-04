@@ -41,6 +41,8 @@ namespace MvcGroentenEnFruit.Migrations
 
                     b.HasKey("AankoopOrderId");
 
+                    b.HasIndex("ArtikelId");
+
                     b.ToTable("AankoopOrders");
                 });
 
@@ -81,7 +83,38 @@ namespace MvcGroentenEnFruit.Migrations
 
                     b.HasKey("VerkoopOrderId");
 
+                    b.HasIndex("ArtikelId");
+
                     b.ToTable("VerkoopOrders");
+                });
+
+            modelBuilder.Entity("MvcGroentenEnFruit.Models.AankoopOrder", b =>
+                {
+                    b.HasOne("MvcGroentenEnFruit.Models.Artikel", "Artikel")
+                        .WithMany("AankoopOrders")
+                        .HasForeignKey("ArtikelId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Artikel");
+                });
+
+            modelBuilder.Entity("MvcGroentenEnFruit.Models.VerkoopOrder", b =>
+                {
+                    b.HasOne("MvcGroentenEnFruit.Models.Artikel", "Artikel")
+                        .WithMany("VerkoopOrders")
+                        .HasForeignKey("ArtikelId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Artikel");
+                });
+
+            modelBuilder.Entity("MvcGroentenEnFruit.Models.Artikel", b =>
+                {
+                    b.Navigation("AankoopOrders");
+
+                    b.Navigation("VerkoopOrders");
                 });
 #pragma warning restore 612, 618
         }
